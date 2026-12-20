@@ -1,3 +1,4 @@
+import Domain
 public import IETF_RFC
 
 extension IETF.RFC {
@@ -37,7 +38,7 @@ extension IETF.RFC.`6761` {
     public static func name(containing host: some StringProtocol) -> Name? {
         var best: Name?
         for name in names where name.contains(host) {
-            if let current = best, current.domain.utf8.count >= name.domain.utf8.count { continue }
+            if let current = best, current.domain.name.utf8.count >= name.domain.name.utf8.count { continue }
             best = name
         }
         return best

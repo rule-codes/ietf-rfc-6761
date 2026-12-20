@@ -1,3 +1,4 @@
+import Domain
 import Testing
 
 @testable import IETF_RFC_6761
@@ -24,7 +25,7 @@ extension `IETF.RFC.6761 Tests`.`RFC 6761 Tests`.Unit {
         for octet in 16...31 { zones.append("\(octet).172.in-addr.arpa") }
         for zone in zones {
             #expect(name(zone)?.section == "6.1", "\(zone)")
-            #expect(name("4.3.2.\(zone)")?.domain == zone, "\(zone)")
+            #expect(name("4.3.2.\(zone)")?.domain.name == zone, "\(zone)")
             #expect(name(zone)?.resolution == .ordinary, "\(zone)")
         }
         #expect(name("15.172.in-addr.arpa") == nil)
@@ -58,8 +59,8 @@ extension `IETF.RFC.6761 Tests`.`RFC 6761 Tests`.Unit {
     @Test
     func `Section 6.5 reserves the example domains`() {
         for domain in ["example", "example.com", "example.net", "example.org"] {
-            #expect(name(domain)?.domain == domain, "\(domain)")
-            #expect(name("www.\(domain)")?.domain == domain, "\(domain)")
+            #expect(name(domain)?.domain.name == domain, "\(domain)")
+            #expect(name("www.\(domain)")?.domain.name == domain, "\(domain)")
             #expect(name(domain)?.section == "6.5", "\(domain)")
             #expect(name(domain)?.resolution == .ordinary, "\(domain)")
         }
@@ -83,7 +84,7 @@ extension `IETF.RFC.6761 Tests`.`RFC 6761 Tests`.`Edge Case` {
     @Test
     func `Case does not matter`() {
         #expect(name("LocalHost") == .localhost)
-        #expect(name("WWW.EXAMPLE.COM")?.domain == "example.com")
+        #expect(name("WWW.EXAMPLE.COM")?.domain.name == "example.com")
     }
 
     @Test
@@ -104,7 +105,7 @@ extension `IETF.RFC.6761 Tests`.`RFC 6761 Tests`.`Edge Case` {
 
     @Test
     func `The most specific name is the answer`() {
-        #expect(name("example.com")?.domain == "example.com")
-        #expect(name("example")?.domain == "example")
+        #expect(name("example.com")?.domain.name == "example.com")
+        #expect(name("example")?.domain.name == "example")
     }
 }
