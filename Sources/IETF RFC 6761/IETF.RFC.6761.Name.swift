@@ -14,7 +14,7 @@ extension IETF.RFC.`6761` {
             do throws(Domain.Error) {
                 self.domain = try Domain(literal)
             } catch {
-                preconditionFailure("RFC 6761 names a domain that is not one: \(literal)")
+                preconditionFailure()
             }
             self.section = section
             self.resolution = resolution
@@ -34,7 +34,7 @@ extension IETF.RFC.`6761`.Name {
 extension IETF.RFC.`6761`.Name {
 
     public func contains(_ host: some StringProtocol) -> Bool {
-        var name = Substring(host).utf8[...]
+        var name = Substring(host).utf8
         if name.last == Self.period { name = name.dropLast() }
         let own = domain.name.utf8
         guard name.count >= own.count else { return false }
