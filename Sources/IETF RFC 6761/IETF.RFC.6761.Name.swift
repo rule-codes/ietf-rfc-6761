@@ -2,7 +2,7 @@ public import Domain
 
 extension IETF.RFC.`6761` {
 
-    @frozen public struct Name: Hashable, Sendable {
+    @frozen public struct Name: Hashable {
 
         public let domain: Domain
 
