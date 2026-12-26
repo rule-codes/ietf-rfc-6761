@@ -2,7 +2,7 @@ import Domain
 public import IETF_RFC
 
 extension IETF.RFC {
-    @frozen public enum `6761` {}
+    public enum `6761` {}
 }
 
 extension IETF.RFC.`6761` {
