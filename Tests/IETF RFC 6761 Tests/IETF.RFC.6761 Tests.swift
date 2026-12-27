@@ -1,7 +1,5 @@
-import Domain
+import IETF_RFC_6761
 import Testing
-
-@testable import IETF_RFC_6761
 
 enum `IETF.RFC.6761 Tests` {}
 
@@ -25,7 +23,7 @@ extension `IETF.RFC.6761 Tests`.`RFC 6761 Tests`.Unit {
         for octet in 16...31 { zones.append("\(octet).172.in-addr.arpa") }
         for zone in zones {
             #expect(name(zone)?.section == "6.1", "\(zone)")
-            #expect(name("4.3.2.\(zone)")?.domain.name == zone, "\(zone)")
+            #expect(name("4.3.2.\(zone)")?.name == zone, "\(zone)")
             #expect(name(zone)?.resolution == .ordinary, "\(zone)")
         }
         #expect(name("15.172.in-addr.arpa") == nil)
@@ -59,8 +57,8 @@ extension `IETF.RFC.6761 Tests`.`RFC 6761 Tests`.Unit {
     @Test
     func `Section 6.5 reserves the example domains`() {
         for domain in ["example", "example.com", "example.net", "example.org"] {
-            #expect(name(domain)?.domain.name == domain, "\(domain)")
-            #expect(name("www.\(domain)")?.domain.name == domain, "\(domain)")
+            #expect(name(domain)?.name == domain, "\(domain)")
+            #expect(name("www.\(domain)")?.name == domain, "\(domain)")
             #expect(name(domain)?.section == "6.5", "\(domain)")
             #expect(name(domain)?.resolution == .ordinary, "\(domain)")
         }
@@ -84,7 +82,15 @@ extension `IETF.RFC.6761 Tests`.`RFC 6761 Tests`.`Edge Case` {
     @Test
     func `Case does not matter`() {
         #expect(name("LocalHost") == .localhost)
-        #expect(name("WWW.EXAMPLE.COM")?.domain.name == "example.com")
+        #expect(name("WWW.EXAMPLE.COM")?.name == "example.com")
+    }
+
+    @Test
+    func `Only a letter has a second case`() {
+        #expect(name("AMZN.INVALID") == .invalid)
+        #expect(name("api\u{0E}localhost") == nil)
+        #expect(name("1\u{10}.in-addr.arpa") == nil)
+        #expect(name("10.in\u{0D}addr.arpa") == nil)
     }
 
     @Test
@@ -101,11 +107,19 @@ extension `IETF.RFC.6761 Tests`.`RFC 6761 Tests`.`Edge Case` {
         #expect(name("example.com.au") == nil)
         #expect(name("") == nil)
         #expect(name(".") == nil)
+        #expect(name("localhost..") == nil)
+    }
+
+    @Test
+    func `No reserved name lies within another, so a host has one answer`() {
+        for reserved in IETF.RFC.`6761`.names {
+            #expect(IETF.RFC.`6761`.names.filter { $0.contains(reserved.name) } == [reserved])
+        }
     }
 
     @Test
     func `The most specific name is the answer`() {
-        #expect(name("example.com")?.domain.name == "example.com")
-        #expect(name("example")?.domain.name == "example")
+        #expect(name("example.com")?.name == "example.com")
+        #expect(name("example")?.name == "example")
     }
 }

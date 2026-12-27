@@ -15,22 +15,19 @@ let package = Package(
         .library(name: "IETF RFC 6761", targets: ["IETF RFC 6761"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
-        .package(url: "https://github.com/rule-codes/domain", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main")
     ],
     targets: [
         .target(
             name: "IETF RFC 6761",
             dependencies: [
-                .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "Domain", package: "domain"),
+                .product(name: "IETF RFC", package: "ietf-rfc")
             ]
         ),
         .testTarget(
             name: "IETF RFC 6761 Tests",
             dependencies: [
-                .target(name: "IETF RFC 6761"),
-                .product(name: "Domain", package: "domain"),
+                .target(name: "IETF RFC 6761")
             ]
         ),
     ],
